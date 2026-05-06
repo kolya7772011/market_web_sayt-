@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyurtmalar - Admin Panel</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+    <div class="admin-sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>MEN STYLE</h2>
+            <p>Admin Panel</p>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <span class="nav-icon">&#9632;</span> Dashboard
+            </a>
+            <a href="products.html" class="nav-item">
+                <span class="nav-icon">&#128090;</span> Mahsulotlar
+            </a>
+            <a href="orders.html" class="nav-item active">
+                <span class="nav-icon">&#128722;</span> Buyurtmalar
+            </a>
+            <a href="customers.html" class="nav-item">
+                <span class="nav-icon">&#128100;</span> Mijozlar
+            </a>
+            <a href="reports.html" class="nav-item">
+                <span class="nav-icon">&#128200;</span> Hisobotlar
+            </a>
+            <a href="settings.html" class="nav-item">
+                <span class="nav-icon">&#9881;</span> Sozlamalar
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <button onclick="logout()" class="btn-logout">Chiqish</button>
+        </div>
+    </div>
+
+    <div class="admin-main">
+        <header class="admin-header">
+            <button class="sidebar-toggle" onclick="toggleSidebar()">&#9776;</button>
+            <a href="dashboard.html" class="back-btn" style="color:#e74c3c;text-decoration:none;margin-right:10px;font-size:20px;" title="Dashboardga qaytish">&#8592;</a>
+            <h1>Buyurtmalar</h1>
+        </header>
+
+        <div class="admin-content">
+            <div class="filters-bar">
+                <input type="text" placeholder="Qidirish (ID yoki mijoz nomi)..." class="search-input" id="orderSearch" onkeyup="filterOrders()">
+                <select class="filter-select" id="statusFilter" onchange="filterOrders()">
+                    <option value="all">Barcha holatlar</option>
+                    <option value="new">Yangi</option>
+                    <option value="processing">Jarayonda</option>
+                    <option value="completed">Yakunlangan</option>
+                    <option value="cancelled">Bekor qilingan</option>
+                </select>
+            </div>
+
+            <table class="admin-table" id="ordersTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Mijoz</th>
+                        <th>Telefon</th>
+                        <th>Mahsulotlar</th>
+                        <th>Summa</th>
+                        <th>To'lov</th>
+                        <th>Holati</th>
+                        <th>Amallar</th>
+                    </tr>
+                </thead>
+                <tbody id="ordersBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Buyurtma detal modal -->
+    <div class="modal" id="orderModal">
+        <div class="modal-content" style="max-width:600px;">
+            <div class="modal-header">
+                <h3>Buyurtma #<span id="orderIdSpan"></span></h3>
+                <button onclick="closeOrderModal()" class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="orderDetailContent"></div>
+        </div>
+    </div>
+    <div class="overlay" id="overlay" onclick="closeOrderModal()"></div>
+
+    <script>
+        if (localStorage.getItem('adminAuth') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        function logout() {
+            localStorage.removeItem('adminAuth');
+            localStorage.removeItem('adminLoginTime');
+            window.location.href = 'login.html';
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+        }
+
+        var orders = [
+            { id: 1001, customer: 'Jasur Karimov', phone: '+998 90 123 45 67', items: [{name:'Sport krossovka', qty:1, price:380000}], total:380000, payment:'click', status:'new', date:'2026-05-06', address:'Toshkent, Chilonzor' },
+            { id: 1000, customer: 'Bobur Aliyev', phone: '+998 91 234 56 78', items: [{name:'Klassik ko\'ylak', qty:1, price:180000}], total:180000, payment:'cash', status:'processing', date:'2026-05-05', address:'Toshkent, Yakkasaroy' },
+            { id: 999, customer: 'Sardor Umarov', phone: '+998 93 345 67 89', items: [{name:'Klassik kostyum', qty:1, price:850000}], total:850000, payment:'card', status:'completed', date:'2026-05-04', address:'Samarqand' },
+            { id: 998, customer: 'Aziz Rahimov', phone: '+998 94 456 78 90', items: [{name:'Tolstovka Hoodie', qty:1, price:250000}], total:250000, payment:'click', status:'cancelled', date:'2026-05-03', address:'Toshkent, Yunusobod' },
+            { id: 997, customer: 'Diyor Nazarov', phone: '+998 95 567 89 01', items: [{name:'Jinsi shim', qty:2, price:320000}], total:640000, payment:'cash', status:'completed', date:'2026-05-02', address:'Buxoro' },
+            { id: 996, customer: 'Shohruh Islomov', phone: '+998 97 678 90 12', items: [{name:'Sport futbolka', qty:3, price:70000}], total:210000, payment:'payme', status:'processing', date:'2026-05-01', address:'Toshkent, Mirzo Ulug\'bek' }
+        ];
+
+        function renderOrders() {
+            var tbody = document.getElementById('ordersBody');
+            if (!tbody) return;
+            var html = '';
+            for (var i = 0; i < orders.length; i++) {
+                var o = orders[i];
+                var statusBadge = '';
+                if (o.status === 'new') statusBadge = '<span class="badge badge-success">Yangi</span>';
+                else if (o.status === 'processing') statusBadge = '<span class="badge badge-warning">Jarayonda</span>';
+                else if (o.status === 'completed') statusBadge = '<span class="badge badge-info">Yakunlangan</span>';
+                else if (o.status === 'cancelled') statusBadge = '<span class="badge badge-danger">Bekor qilingan</span>';
+
+                var itemsStr = '';
+                for (var j = 0; j < o.items.length; j++) {
+                    itemsStr += o.items[j].name + ' (x' + o.items[j].qty + ')';
+                    if (j < o.items.length - 1) itemsStr += ', ';
+                }
+
+                html += '<tr>' +
+                    '<td>#' + o.id + '</td>' +
+                    '<td>' + o.customer + '</td>' +
+                    '<td>' + o.phone + '</td>' +
+                    '<td>' + itemsStr + '</td>' +
+                    '<td>' + o.total.toLocaleString() + ' so\'m</td>' +
+                    '<td>' + (o.payment === 'cash' ? 'Naqd' : o.payment === 'card' ? 'Karta' : o.payment === 'click' ? 'Click' : 'Payme') + '</td>' +
+                    '<td>' + statusBadge + '</td>' +
+                    '<td><button class="btn btn-secondary" onclick="viewOrder(' + o.id + ')">Ko\'rish</button> ' +
+                    '<button class="btn btn-danger" onclick="deleteOrder(' + o.id + ')">O\'chir</button></td>' +
+                '</tr>';
+            }
+            tbody.innerHTML = html;
+        }
+
+        function filterOrders() {
+            var search = document.getElementById('orderSearch').value.toLowerCase();
+            var status = document.getElementById('statusFilter').value;
+            var tbody = document.getElementById('ordersBody');
+            var html = '';
+            for (var i = 0; i < orders.length; i++) {
+                var o = orders[i];
+                if (status !== 'all' && o.status !== status) continue;
+                if (search && (o.id.toString().indexOf(search) === -1 && o.customer.toLowerCase().indexOf(search) === -1)) continue;
+
+                var statusBadge = '';
+                if (o.status === 'new') statusBadge = '<span class="badge badge-success">Yangi</span>';
+                else if (o.status === 'processing') statusBadge = '<span class="badge badge-warning">Jarayonda</span>';
+                else if (o.status === 'completed') statusBadge = '<span class="badge badge-info">Yakunlangan</span>';
+                else if (o.status === 'cancelled') statusBadge = '<span class="badge badge-danger">Bekor qilingan</span>';
+
+                var itemsStr = '';
+                for (var j = 0; j < o.items.length; j++) {
+                    itemsStr += o.items[j].name + ' (x' + o.items[j].qty + ')';
+                    if (j < o.items.length - 1) itemsStr += ', ';
+                }
+
+                html += '<tr>' +
+                    '<td>#' + o.id + '</td>' +
+                    '<td>' + o.customer + '</td>' +
+                    '<td>' + o.phone + '</td>' +
+                    '<td>' + itemsStr + '</td>' +
+                    '<td>' + o.total.toLocaleString() + ' so\'m</td>' +
+                    '<td>' + (o.payment === 'cash' ? 'Naqd' : o.payment === 'card' ? 'Karta' : o.payment === 'click' ? 'Click' : 'Payme') + '</td>' +
+                    '<td>' + statusBadge + '</td>' +
+                    '<td><button class="btn btn-secondary" onclick="viewOrder(' + o.id + ')">Ko\'rish</button> ' +
+                    '<button class="btn btn-danger" onclick="deleteOrder(' + o.id + ')">O\'chir</button></td>' +
+                '</tr>';
+            }
+            tbody.innerHTML = html;
+        }
+
+        function viewOrder(id) {
+            var order = null;
+            for (var i = 0; i < orders.length; i++) { if (orders[i].id === id) { order = orders[i]; break; } }
+            if (!order) return;
+            document.getElementById('orderIdSpan').textContent = order.id;
+            var itemsHtml = '';
+            for (var j = 0; j < order.items.length; j++) {
+                itemsHtml += '<div>' + order.items[j].name + ' - ' + order.items[j].qty + ' dona x ' + order.items[j].price.toLocaleString() + ' so\'m</div>';
+            }
+            document.getElementById('orderDetailContent').innerHTML =
+                '<p><strong>Mijoz:</strong> ' + order.customer + '</p>' +
+                '<p><strong>Telefon:</strong> ' + order.phone + '</p>' +
+                '<p><strong>Manzil:</strong> ' + order.address + '</p>' +
+                '<p><strong>Sana:</strong> ' + order.date + '</p>' +
+                '<p><strong>Mahsulotlar:</strong></p>' + itemsHtml +
+                '<p><strong>Jami:</strong> ' + order.total.toLocaleString() + ' so\'m</p>' +
+                '<p><strong>To\'lov:</strong> ' + order.payment + '</p>' +
+                '<p><strong>Holati:</strong> ' + order.status + '</p>';
+            document.getElementById('orderModal').classList.add('active');
+            document.getElementById('overlay').classList.add('active');
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+        }
+
+        function deleteOrder(id) {
+            if (confirm('Haqiqatan ham o\'chirmoqchimisiz?')) {
+                for (var i = 0; i < orders.length; i++) {
+                    if (orders[i].id === id) { orders.splice(i, 1); break; }
+                }
+                renderOrders();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', renderOrders);
+    </script>
+</body>
+</html>

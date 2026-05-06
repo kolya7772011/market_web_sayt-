@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Admin Panel</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <style>
+        body { background: #0a0a1a; }
+        .admin-main { background: #0a0a1a; }
+        .stat-card, .panel, .report-card {
+            background: linear-gradient(135deg, #1a1a2e, #16213e) !important;
+            border: 1px solid rgba(255,255,255,0.08) !important;
+            border-radius: 16px !important;
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover, .panel:hover {
+            border-color: rgba(231,76,60,0.3) !important;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(231,76,60,0.15);
+        }
+        .admin-table th {
+            background: rgba(255,255,255,0.03) !important;
+            color: #95a5a6 !important;
+            border-bottom: 1px solid rgba(255,255,255,0.05) !important;
+        }
+        .admin-table td {
+            color: #e0e0e0 !important;
+            border-bottom: 1px solid rgba(255,255,255,0.05) !important;
+        }
+        .admin-table tr:hover td {
+            background: rgba(255,255,255,0.02) !important;
+        }
+        .filters-bar input, .filters-bar select {
+            background: #1a1a2e !important;
+            border: 1px solid rgba(255,255,255,0.1) !important;
+            color: white !important;
+        }
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e) !important;
+            border: 1px solid rgba(255,255,255,0.08) !important;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            background: #1a1a2e !important;
+            border: 1px solid rgba(255,255,255,0.1) !important;
+            color: white !important;
+        }
+    </style>
+</head>
+<body class="admin-body">
+    <div class="admin-sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="../index.html" style="color:#e74c3c;text-decoration:none;font-size:20px;position:absolute;left:20px;" title="Bosh sahifaga qaytish">&#8592;</a>
+            <h2>MEN STYLE</h2>
+            <p>Admin Panel</p>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item active">
+                <span class="nav-icon">&#9632;</span> Dashboard
+            </a>
+            <a href="products.html" class="nav-item">
+                <span class="nav-icon">&#128090;</span> Mahsulotlar
+            </a>
+            <a href="orders.html" class="nav-item">
+                <span class="nav-icon">&#128722;</span> Buyurtmalar
+            </a>
+            <a href="customers.html" class="nav-item">
+                <span class="nav-icon">&#128100;</span> Mijozlar
+            </a>
+            <a href="reports.html" class="nav-item">
+                <span class="nav-icon">&#128200;</span> Hisobotlar
+            </a>
+            <a href="settings.html" class="nav-item">
+                <span class="nav-icon">&#9881;</span> Sozlamalar
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <button onclick="logout()" class="btn-logout">Chiqish</button>
+        </div>
+    </div>
+
+    <div class="admin-main">
+        <header class="admin-header">
+            <button class="sidebar-toggle" onclick="toggleSidebar()">&#9776;</button>
+            <a href="../index.html" class="back-btn" title="Bosh sahifaga qaytish">&#8592;</a>
+            <h1>Dashboard</h1>
+        </header>
+
+        <div class="admin-content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:linear-gradient(135deg, #e74c3c, #c0392b);">&#128722;</div>
+                    <div class="stat-info">
+                        <h3>Jami buyurtmalar</h3>
+                        <p class="stat-value" id="totalOrders">156</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:linear-gradient(135deg, #27ae60, #2ecc71);">&#128176;</div>
+                    <div class="stat-info">
+                        <h3>Tushum (so'm)</h3>
+                        <p class="stat-value" id="totalRevenue">18,500,000</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:linear-gradient(135deg, #3498db, #2980b9);">&#128090;</div>
+                    <div class="stat-info">
+                        <h3>Mahsulotlar</h3>
+                        <p class="stat-value" id="totalProducts">9</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background:linear-gradient(135deg, #f39c12, #e67e22);">&#128100;</div>
+                    <div class="stat-info">
+                        <h3>Mijozlar</h3>
+                        <p class="stat-value" id="totalCustomers">89</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>So'nggi buyurtmalar</h3>
+                    </div>
+                    <div class="panel-body">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Mijoz</th>
+                                    <th>Summa</th>
+                                    <th>Holati</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentOrders">
+                                <tr>
+                                    <td>#1001</td>
+                                    <td>Jasur Karimov</td>
+                                    <td>350,000 so'm</td>
+                                    <td><span class="badge badge-success">Yangi</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#1000</td>
+                                    <td>Bobur Aliyev</td>
+                                    <td>180,000 so'm</td>
+                                    <td><span class="badge badge-warning">Jarayonda</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#999</td>
+                                    <td>Sardor Umarov</td>
+                                    <td>850,000 so'm</td>
+                                    <td><span class="badge badge-info">Yakunlangan</span></td>
+                                </tr>
+                                <tr>
+                                    <td>#998</td>
+                                    <td>Aziz Rahimov</td>
+                                    <td>250,000 so'm</td>
+                                    <td><span class="badge badge-danger">Bekor qilingan</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3>Mashhur mahsulotlar</h3>
+                    </div>
+                    <div class="panel-body">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Mahsulot</th>
+                                    <th>Sotilgan</th>
+                                    <th>Reyting</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Jinsi shim</td>
+                                    <td>156 ta</td>
+                                    <td>4.7 ★</td>
+                                </tr>
+                                <tr>
+                                    <td>Sport krossovka</td>
+                                    <td>203 ta</td>
+                                    <td>4.8 ★</td>
+                                </tr>
+                                <tr>
+                                    <td>Klassik ko'ylak</td>
+                                    <td>89 ta</td>
+                                    <td>4.9 ★</td>
+                                </tr>
+                                <tr>
+                                    <td>Sport futbolka</td>
+                                    <td>127 ta</td>
+                                    <td>4.8 ★</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        if (localStorage.getItem('adminAuth') !== 'true') {
+            window.location.href = 'login.html';
+        }
+        function logout() {
+            localStorage.removeItem('adminAuth');
+            localStorage.removeItem('adminLoginTime');
+            window.location.href = 'login.html';
+        }
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+        }
+    </script>
+</body>
+</html>

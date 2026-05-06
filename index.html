@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARKET ET - Premium Erkaklar Fashion</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+    <style>
+        /* Premium Boy Dizayn */
+        .hero {
+            background: linear-gradient(135deg, #0a0a1a 0%, #1a1a2e 50%, #16213e 100%) !important;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 600"><defs><pattern id="p" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1" fill="rgba(231,76,60,0.1)"/></pattern></defs><rect fill="url(#p)" width="1920" height="600"/></svg>');
+            opacity: 0.5;
+        }
+        .hero-content h2 {
+            font-size: 72px !important;
+            background: linear-gradient(135deg, #fff 0%, #e74c3c 50%, #f39c12 100%) !important;
+            -webkit-background-clip: text !important;
+            -webkit-text-fill-color: transparent !important;
+            background-clip: text !important;
+            font-weight: 900 !important;
+            letter-spacing: 5px !important;
+            text-shadow: none !important;
+        }
+        .hero-content p {
+            font-size: 24px !important;
+            color: #bdc3c7 !important;
+            letter-spacing: 2px;
+        }
+        .section-title {
+            color: white !important;
+            font-size: 42px !important;
+            font-weight: 800;
+            letter-spacing: 4px;
+        }
+        .section-title::after {
+            background: linear-gradient(135deg, #e74c3c, #f39c12, #3498db) !important;
+            height: 4px !important;
+            width: 120px !important;
+        }
+        /* Premium Categories */
+        .category-card {
+            background: linear-gradient(135deg, #1a1a2e, #16213e) !important;
+            border: 2px solid rgba(231,76,60,0.3) !important;
+            position: relative;
+            overflow: hidden;
+        }
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(231,76,60,0.1) 0%, transparent 70%);
+            transition: transform 0.6s ease;
+        }
+        .category-card:hover::before {
+            transform: scale(1.2);
+        }
+        .category-card:hover {
+            border-color: #e74c3c !important;
+            box-shadow: 0 20px 60px rgba(231,76,60,0.3) !important;
+        }
+        .category-icon {
+            font-size: 72px !important;
+            background: linear-gradient(135deg, #e74c3c, #f39c12);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        /* Premium Products */
+        .product-card {
+            background: linear-gradient(135deg, #1a1a2e, #16213e) !important;
+            border: 1px solid rgba(255,255,255,0.08) !important;
+            overflow: hidden;
+        }
+        .product-card:hover {
+            border-color: rgba(231,76,60,0.5) !important;
+            box-shadow: 0 20px 60px rgba(231,76,60,0.2) !important;
+        }
+        .product-name {
+            color: white !important;
+            font-size: 20px !important;
+            font-weight: 700;
+        }
+        .product-brand {
+            color: #3498db !important;
+            font-size: 15px;
+            font-weight: 600;
+        }
+        .price {
+            color: #e74c3c !important;
+            font-size: 24px !important;
+            font-weight: 800;
+        }
+        .old-price {
+            color: #95a5a6 !important;
+            font-size: 16px;
+        }
+        .discount {
+            background: linear-gradient(135deg, #e74c3c, #c0392b) !important;
+            color: white !important;
+            padding: 4px 12px !important;
+            border-radius: 20px !important;
+            font-size: 12px !important;
+            font-weight: 700;
+            margin-left: 8px;
+        }
+        .btn-add-cart {
+            background: linear-gradient(135deg, #e74c3c, #c0392b) !important;
+            color: white !important;
+            border: none !important;
+            padding: 12px 24px !important;
+            border-radius: 10px !important;
+            font-weight: 700 !important;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: all 0.3s ease !important;
+        }
+        .btn-add-cart:hover {
+            transform: translateY(-3px) !important;
+            box-shadow: 0 8px 25px rgba(231,76,60,0.4) !important;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #e74c3c, #c0392b) !important;
+            color: white !important;
+            padding: 16px 48px !important;
+            font-size: 14px !important;
+            font-weight: 700 !important;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            border: none !important;
+            border-radius: 50px !important;
+            box-shadow: 0 8px 30px rgba(231,76,60,0.4) !important;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px) !important;
+            box-shadow: 0 12px 40px rgba(231,76,60,0.6) !important;
+        }
+        body {
+            background: #0a0a1a !important;
+            color: #e0e0e0 !important;
+        }
+        .delivery-card, .contact-form {
+            background: linear-gradient(135deg, #1a1a2e, #16213e) !important;
+            border: 1px solid rgba(255,255,255,0.08) !important;
+            border-radius: 20px !important;
+        }
+        .delivery-icon, .contact-info h3 {
+            color: #e74c3c !important;
+        }
+        .footer {
+            background: linear-gradient(135deg, #000000, #1a1a2e) !important;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1 style="font-size: 36px !important; background: linear-gradient(135deg, #e74c3c, #f39c12); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">MARKET ET</h1>
+                    <span style="color: #95a5a6; font-size: 10px; letter-spacing: 3px;">PREMIUM FASHION</span>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link active">Bosh sahifa</a>
+                    <a href="products.html" class="nav-link">Mahsulotlar</a>
+                    <a href="#size-chart" class="nav-link">O'lchamlar</a>
+                    <a href="#delivery" class="nav-link">Yetkazib berish</a>
+                    <a href="#contacts" class="nav-link">Aloqa</a>
+                    <a href="admin/login.html" class="nav-link admin-link" style="border:1px solid #e74c3c;color:#e74c3c;margin-left:8px;padding:8px 16px;border-radius:6px;transition:all 0.3s ease;">Admin</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="cart-btn" onclick="toggleCart()">
+                        <span class="cart-icon">&#128722;</span>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                    <button class="menu-toggle" onclick="toggleMenu()">&#9776;</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="index.html" onclick="toggleMenu()">Bosh sahifa</a>
+            <a href="products.html" onclick="toggleMenu()">Mahsulotlar</a>
+            <a href="#size-chart" onclick="toggleMenu()">O'lchamlar</a>
+            <a href="#delivery" onclick="toggleMenu()">Yetkazib berish</a>
+            <a href="#contacts" onclick="toggleMenu()">Aloqa</a>
+            <a href="admin/login.html" onclick="toggleMenu()" style="color:#e74c3c;font-weight:bold;">Admin panel</a>
+        </div>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>PREMIUM COLLECTION</h2>
+                <p>Erkaklar uchun zamonaviy va hashamatli kiyim-kechaklar</p>
+                <a href="products.html" class="btn btn-primary">XARID QILISH →</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories">
+        <div class="container">
+            <h2 class="section-title">Kategoriyalar</h2>
+            <div class="category-grid">
+                <div class="category-card" onclick="location.href='products.html?cat=clothing'">
+                    <div class="category-icon">&#128090;</div>
+                    <h3>Kiyimlar</h3>
+                </div>
+                <div class="category-card" onclick="location.href='products.html?cat=shoes'">
+                    <div class="category-icon">&#128095;</div>
+                    <h3>Poyabzal</h3>
+                </div>
+                <div class="category-card" onclick="location.href='products.html?cat=accessories'">
+                    <div class="category-icon">&#128065;</div>
+                    <h3>Aksessuarlar</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="products-section" id="products">
+        <div class="container">
+            <h2 class="section-title">Mashhur mahsulotlar</h2>
+            <div class="product-grid" id="featuredGrid"></div>
+        </div>
+    </section>
+
+    <section class="size-chart" id="size-chart">
+        <div class="container">
+            <h2 class="section-title">O'lchamlar jadvali</h2>
+            <div class="chart-tabs">
+                <button class="chart-tab active" onclick="showChart('tops')">Ko'ylak/Futbolka</button>
+                <button class="chart-tab" onclick="showChart('pants')">Shim</button>
+            </div>
+            <div class="chart-content" id="topsChart">
+                <table class="size-table">
+                    <thead><tr><th>Belgi</th><th>Ko'krak (sm)</th><th>Bel (sm)</th><th>Bo'y (sm)</th></tr></thead>
+                    <tbody>
+                        <tr><td>XS</td><td>82-86</td><td>70-74</td><td>160-165</td></tr>
+                        <tr><td>S</td><td>86-90</td><td>74-78</td><td>165-170</td></tr>
+                        <tr><td>M</td><td>90-98</td><td>78-86</td><td>170-175</td></tr>
+                        <tr><td>L</td><td>98-106</td><td>86-94</td><td>175-180</td></tr>
+                        <tr><td>XL</td><td>106-114</td><td>94-102</td><td>180-185</td></tr>
+                        <tr><td>XXL</td><td>114-122</td><td>102-110</td><td>185-190</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="chart-content hidden" id="pantsChart">
+                <table class="size-table">
+                    <thead><tr><th>Raqam</th><th>Bel (sm)</th><th>Bo'y (sm)</th></tr></thead>
+                    <tbody>
+                        <tr><td>44</td><td>70-74</td><td>160-165</td></tr>
+                        <tr><td>46</td><td>74-78</td><td>165-170</td></tr>
+                        <tr><td>48</td><td>78-82</td><td>170-175</td></tr>
+                        <tr><td>50</td><td>82-86</td><td>175-180</td></tr>
+                        <tr><td>52</td><td>86-90</td><td>180-185</td></tr>
+                        <tr><td>54</td><td>90-94</td><td>185-190</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="delivery" id="delivery">
+        <div class="container">
+            <h2 class="section-title">Yetkazib berish</h2>
+            <div class="delivery-grid">
+                <div class="delivery-card">
+                    <div class="delivery-icon">&#128666;</div>
+                    <h3>Yetkazib berish</h3>
+                    <p style="color: #bdc3c7;">Shahar ichida: 1-2 kun</p>
+                    <p style="color: #bdc3c7;">Viloyatlarga: 2-5 kun</p>
+                </div>
+                <div class="delivery-card">
+                    <div class="delivery-icon">&#128176;</div>
+                    <h3>To'lov usullari</h3>
+                    <p style="color: #bdc3c7;">Naqd pul</p>
+                    <p style="color: #bdc3c7;">Karta orqali</p>
+                    <p style="color: #bdc3c7;">Click / Payme</p>
+                </div>
+                <div class="delivery-card">
+                    <div class="delivery-icon">&#8634;</div>
+                    <h3>Qaytarish</h3>
+                    <p style="color: #bdc3c7;">14 kun ichida qaytarish mumkin</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contacts" id="contacts">
+        <div class="container">
+            <h2 class="section-title">Aloqa</h2>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3 style="color: #e74c3c;">Biz bilan bog'laning</h3>
+                    <p style="color: #bdc3c7;"><span>📞</span> +998 90 123 45 67</p>
+                    <p style="color: #bdc3c7;"><span>✉️</span> info@marketet.uz</p>
+                    <p style="color: #bdc3c7;"><span>📍</span> Toshkent shahri, Chilonzor</p>
+                </div>
+                <div class="contact-form">
+                    <h3 style="color: #e74c3c;">Xabar qoldiring</h3>
+                    <input type="text" placeholder="Ismingiz" style="background: #0a0a1a; border: 1px solid rgba(255,255,255,0.1); color: white;">
+                    <input type="email" placeholder="Email" style="background: #0a0a1a; border: 1px solid rgba(255,255,255,0.1); color: white;">
+                    <textarea placeholder="Xabaringiz" rows="4" style="background: #0a0a1a; border: 1px solid rgba(255,255,255,0.1); color: white;"></textarea>
+                    <button class="btn btn-primary" style="width: 100%;">Yuborish</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Savat</h3>
+            <button onclick="toggleCart()" class="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong style="color: white;">Jami: <span id="cartTotal">0</span> so'm</strong>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="showCheckout()">Buyurtma berish</button>
+        </div>
+    </div>
+
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content" style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 1px solid rgba(255,255,255,0.08);">
+            <div class="modal-header">
+                <h3 style="color: white;">Buyurtma berish</h3>
+                <button onclick="closeCheckout()" class="close-modal" style="color: white;">&times;</button>
+            </div>
+            <form id="checkoutForm" onsubmit="submitOrder(event)">
+                <div class="form-group">
+                    <label style="color: #bdc3c7;">To'liq ism</label>
+                    <input type="text" required placeholder="Ism familiya" style="background: #0a0a1a; border: 1px solid rgba(255,255,255,0.1); color: white;">
+                </div>
+                <div class="form-group">
+                    <label style="color: #bdc3c7;">Telefon raqam</label>
+                    <input type="tel" required placeholder="+998 __ ___ __ __" style="background: #0a0a1a; border: 1px solid rgba(255,255,255,0.1); color: white;">
+                </div>
+                <div class="form-group">
+                    <label style="color: #bdc3c7;">Manzil</label>
+                    <textarea required placeholder="Yetkazib berish manzili" rows="3" style="background: #0a0a1a; border: 1px solid rgba(255,255,255,0.1); color: white;"></textarea>
+                </div>
+                <div class="form-group">
+                    <label style="color: #bdc3c7;">To'lov usuli</label>
+                    <select required style="background: #0a0a1a; border: 1px solid rgba(255,255,255,0.1); color: white;">
+                        <option value="">Tanlang</option>
+                        <option value="cash">Naqd pul (yetkazib berilganda)</option>
+                        <option value="card">Karta (yetkazib berilganda)</option>
+                        <option value="click">Click</option>
+                        <option value="payme">Payme</option>
+                        <option value="uzum">Uzum (bo'lib to'lash)</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Tasdiqlash</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="successModal">
+        <div class="modal-content success-content" style="background: linear-gradient(135deg, #1a1a2e, #16213e); border: 1px solid rgba(255,255,255,0.08);">
+            <div class="success-icon" style="color: #27ae60;">&#10003;</div>
+            <h3 style="color: white;">Buyurtmangiz qabul qilindi!</h3>
+            <p style="color: #bdc3c7;">Tez orada siz bilan bog'lanamiz.</p>
+            <button class="btn btn-primary" onclick="closeSuccess()">Yopish</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="closeAll()"></div>
+    <div class="notification" id="notification"></div>
+
+    <footer class="footer">
+        <div class="container">
+            <p style="color: #95a5a6;">&copy; 2026 MARKET ET. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script src="js/products-db.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartUI();
+            // SQL DB tayyor bo'lganda mahsulotlarni yuklash
+            if (typeof productsDB !== 'undefined') {
+                productsDB.onDBReady(() => {
+                    loadFeaturedProducts();
+                });
+            }
+        });
+
+        function loadFeaturedProducts() {
+            var products = productsDB.getProducts();
+            // Faqat 8 ta mashhur mahsulotni ko'rsatish
+            var featured = products.slice(0, 8);
+            renderFeaturedProducts(featured);
+        }
+
+        function renderFeaturedProducts(products) {
+            var grid = document.getElementById('featuredGrid');
+            if (!grid) return;
+            
+            if (products.length === 0) {
+                grid.innerHTML = '<p style="text-align:center;color:#95a5a6;grid-column:1/-1;padding:60px;font-size:18px;">😕 Hozircha mahsulotlar yo\'q. Admin panel orqali qo\'shing!</p>';
+                return;
+            }
+            
+            var html = '';
+            for (var i = 0; i < products.length; i++) {
+                html += renderProductCard(products[i]);
+            }
+            grid.innerHTML = html;
+        }
+
+        function renderProductCard(product) {
+            var discount = product.oldPrice > product.price ? 
+                '<span class="old-price">' + product.oldPrice.toLocaleString() + ' so\'m</span>' +
+                '<span class="discount">-' + Math.round((1 - product.price / product.oldPrice) * 100) + '%</span>' : '';
+            
+            var imageHtml = '';
+            if (product.image) {
+                imageHtml = '<img src="' + product.image + '" alt="' + product.name + '" style="width:100%;height:300px;object-fit:cover;" onerror="this.parentElement.innerHTML=\'<div style=\\\"width:100%;height:300px;background:linear-gradient(135deg,#e74c3c,#c0392b);display:flex;align-items:center;justify-content:center;color:white;font-size:72px;font-weight:bold;\\\">' + product.name.charAt(0) + '</div>\'">';
+            } else {
+                imageHtml = '<div style="width:100%;height:300px;background:linear-gradient(135deg,#3498db,#2980b9);display:flex;align-items:center;justify-content:center;color:white;font-size:72px;font-weight:bold;">' + product.name.charAt(0) + '</div>';
+            }
+            
+            var stars = '';
+            for (var j = 1; j <= 5; j++) {
+                stars += j <= Math.round(product.rating || 0) ? '★' : '☆';
+            }
+            
+            return '<div class="product-card" onclick="window.location.href=\'product-detail.html?id=' + product.id + '\'" style="cursor:pointer;">' +
+                '<div class="product-image">' + imageHtml + '</div>' +
+                '<div class="product-info" style="padding:20px;">' +
+                    '<div class="product-category" style="color:#95a5a6;font-size:12px;text-transform:uppercase;margin-bottom:8px;">' + (product.category === 'clothing' ? '👔 Kiyimlar' : product.category === 'shoes' ? '👟 Poyabzal' : '💎 Aksessuarlar') + '</div>' +
+                    '<h3 class="product-name">' + product.name + '</h3>' +
+                    '<div class="product-brand">' + product.brand + '</div>' +
+                    '<div class="product-price" style="margin:15px 0;">' +
+                        '<span class="price">' + product.price.toLocaleString() + ' so\'m</span>' +
+                        discount +
+                    '</div>' +
+                    '<div class="product-rating" style="color:#f39c12;margin-bottom:10px;"><span class="stars">' + stars + '</span> <span class="review-count" style="color:#95a5a6;">(' + (product.reviews || 0) + ')</span></div>' +
+                    '<button class="btn-add-cart" onclick="event.stopPropagation();addToCart(' + product.id + ',\'' + (product.sizes && product.sizes[0] || 'M') + '\',\'' + (product.colors && product.colors[0] || 'Oq') + '\',1)">🛒 Savatga</button>' +
+                '</div>' +
+            '</div>';
+        }
+    </script>
+</body>
+</html>

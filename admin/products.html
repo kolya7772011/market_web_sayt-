@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahsulotlar - Admin Panel</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <style>
+        body { background: #0a0a1a; color: #e0e0e0; }
+        .admin-sidebar { 
+            background: linear-gradient(180deg, #000000 0%, #1a1a2e 100%) !important; 
+            box-shadow: 5px 0 30px rgba(0,0,0,0.5);
+        }
+        .admin-main { background: #0a0a1a; }
+        .stat-card, .panel, .report-card {
+            background: linear-gradient(135deg, #1a1a2e, #16213e) !important;
+            border: 1px solid rgba(255,255,255,0.08) !important;
+            border-radius: 16px !important;
+            transition: all 0.3s ease;
+        }
+        .stat-card:hover, .panel:hover {
+            border-color: rgba(231,76,60,0.3) !important;
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(231,76,60,0.15);
+        }
+        .admin-table th {
+            background: rgba(255,255,255,0.03) !important;
+            color: #95a5a6 !important;
+            border-bottom: 1px solid rgba(255,255,255,0.05) !important;
+        }
+        .admin-table td {
+            color: #e0e0e0 !important;
+            border-bottom: 1px solid rgba(255,255,255,0.05) !important;
+        }
+        .admin-table tr:hover td {
+            background: rgba(255,255,255,0.02) !important;
+        }
+        .filters-bar input, .filters-bar select {
+            background: #1a1a2e !important;
+            border: 1px solid rgba(255,255,255,0.1) !important;
+            color: white !important;
+        }
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e) !important;
+            border: 1px solid rgba(255,255,255,0.08) !important;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            background: #0a0a1a !important; 
+            border: 1px solid rgba(255,255,255,0.1) !important;
+            color: white !important;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #e74c3c !important;
+        }
+        .admin-table img { border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.3); }
+        .btn-logout { 
+            background: linear-gradient(135deg, #e74c3c, #c0392b) !important; 
+        }
+        .overlay { background: rgba(0,0,0,0.7); backdrop-filter: blur(5px); }
+        .btn-small { padding: 6px 12px; margin: 0 2px; font-size: 14px; }
+        .btn-danger { background: #e74c3c; color: white; border: none; border-radius: 4px; cursor: pointer; }
+    </style>
+</head>
+<body class="admin-body">
+    <div class="admin-sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="dashboard.html" style="color:#e74c3c;text-decoration:none;font-size:20px;position:absolute;left:20px;" title="Dashboardga qaytish">←</a>
+            <h2>MEN STYLE</h2>
+            <p>Admin Panel</p>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <span class="nav-icon">■</span> Dashboard
+            </a>
+            <a href="products.html" class="nav-item active">
+                <span class="nav-icon">👔</span> Mahsulotlar
+            </a>
+            <a href="orders.html" class="nav-item">
+                <span class="nav-icon">🛒</span> Buyurtmalar
+            </a>
+            <a href="customers.html" class="nav-item">
+                <span class="nav-icon">👤</span> Mijozlar
+            </a>
+            <a href="reports.html" class="nav-item">
+                <span class="nav-icon">📈</span> Hisobotlar
+            </a>
+            <a href="settings.html" class="nav-item">
+                <span class="nav-icon">⚙️</span> Sozlamalar
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <button onclick="logout()" class="btn-logout">Chiqish</button>
+        </div>
+    </div>
+
+    <div class="admin-main">
+        <header class="admin-header">
+            <button class="sidebar-toggle" onclick="toggleSidebar()">☰</button>
+            <a href="dashboard.html" class="back-btn" title="Dashboardga qaytish" style="color:#e74c3c;text-decoration:none;margin-right:15px;">←</a>
+            <h1>Mahsulotlar</h1>
+            <button class="btn btn-primary" onclick="openProductModal()">+ Yangi mahsulot</button>
+        </header>
+
+        <div class="admin-content">
+            <div class="filters-bar">
+                <input type="text" placeholder="Qidirish..." class="search-input" id="productSearch" onkeyup="filterAdminProducts()">
+                <select class="filter-select" id="categoryFilter" onchange="filterAdminProducts()">
+                    <option value="all">Barcha kategoriyalar</option>
+                    <option value="clothing">Kiyimlar</option>
+                    <option value="shoes">Poyabzal</option>
+                    <option value="accessories">Aksessuarlar</option>
+                </select>
+            </div>
+
+            <table class="admin-table" id="adminProductTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Rasm</th>
+                        <th>Nomi</th>
+                        <th>Kategoriya</th>
+                        <th>Narxi</th>
+                        <th>Stok</th>
+                        <th>Reyting</th>
+                        <th>Amallar</th>
+                    </tr>
+                </thead>
+                <tbody id="adminProductBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Mahsulot qoshish/tahrirlash modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content" style="max-width:600px;">
+            <div class="modal-header">
+                <h3 id="modalTitle">Yangi mahsulot</h3>
+                <button onclick="closeProductModal()" class="close-modal">&times;</button>
+            </div>
+            <form id="productForm" onsubmit="saveProduct(event)">
+                <div class="form-group">
+                    <label>Rasm URL (ixtiyoriy)</label>
+                    <input type="url" id="pImage" placeholder="https://example.com/image.jpg">
+                    <div id="imagePreview" style="margin-top:10px;"></div>
+                </div>
+                <div class="form-group">
+                    <label>Nomi</label>
+                    <input type="text" id="pName" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Kategoriya</label>
+                        <select id="pCategory" required>
+                            <option value="clothing">Kiyimlar</option>
+                            <option value="shoes">Poyabzal</option>
+                            <option value="accessories">Aksessuarlar</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Brend</label>
+                        <input type="text" id="pBrand" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Narxi (so'm)</label>
+                        <input type="number" id="pPrice" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Eski narxi (so'm)</label>
+                        <input type="number" id="pOldPrice">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Tavsif</label>
+                    <textarea id="pDesc" rows="3"></textarea>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Material</label>
+                        <input type="text" id="pMaterial">
+                    </div>
+                    <div class="form-group">
+                        <label>SKU</label>
+                        <input type="text" id="pSku">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Kesilishi</label>
+                    <select id="pFit">
+                        <option value="Regular Fit">Regular Fit</option>
+                        <option value="Slim Fit">Slim Fit</option>
+                        <option value="Oversize">Oversize</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Saqlash</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="closeProductModal()"></div>
+
+    <!-- SQL.js kutubxonasi products-db.js ichida yuklanadi -->
+    <script src="../js/products-db.js"></script>
+    <script>
+        if (localStorage.getItem('adminAuth') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        function logout() {
+            localStorage.removeItem('adminAuth');
+            localStorage.removeItem('adminLoginTime');
+            window.location.href = 'login.html';
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+        }
+
+        let currentProductId = null;
+
+        // Sahifa yuklanganda ma'lumotlarni SQL dan o'qish
+        document.addEventListener('DOMContentLoaded', function() {
+            // Rasm URL inputini kuzatish
+            document.getElementById('pImage').addEventListener('input', function() {
+                const preview = document.getElementById('imagePreview');
+                if (this.value) {
+                    preview.innerHTML = `<img src="${this.value}" style="width:100px;height:100px;object-fit:cover;border-radius:8px;" onerror="this.parentElement.innerHTML='Rasm yuklanmadi'">`;
+                } else {
+                    preview.innerHTML = '';
+                }
+            });
+
+            // DB tayyor bo'lganda mahsulotlarni yuklash
+            productsDB.onDBReady(() => {
+                loadProductsFromDB();
+            });
+        });
+
+        function loadProductsFromDB() {
+            const products = productsDB.getProducts();
+            renderAdminProducts(products);
+        }
+
+        function renderAdminProducts(products) {
+            const tbody = document.getElementById('adminProductBody');
+            tbody.innerHTML = '';
+
+            if (products.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:40px;color:#95a5a6;">Mahsulotlar topilmadi</td></tr>';
+                return;
+            }
+
+            products.forEach(product => {
+                const row = document.createElement('tr');
+                
+                // Rasm
+                const imgCell = document.createElement('td');
+                if (product.image) {
+                    const img = document.createElement('img');
+                    img.src = product.image;
+                    img.alt = product.name;
+                    img.style.width = '50px';
+                    img.style.height = '50px';
+                    img.style.objectFit = 'cover';
+                    img.onerror = () => {
+                        imgCell.innerHTML = `<div style="width:50px;height:50px;background:#e74c3c;border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-size:12px;">No img</div>`;
+                    };
+                    imgCell.appendChild(img);
+                } else {
+                    imgCell.innerHTML = `<div style="width:50px;height:50px;background:#3498db;border-radius:8px;display:flex;align-items:center;justify-content:center;color:white;font-size:12px;">${product.category ? product.category.charAt(0).toUpperCase() : 'P'}</div>`;
+                }
+                row.appendChild(imgCell);
+
+                // ID
+                const idCell = document.createElement('td');
+                idCell.textContent = product.id;
+                row.appendChild(idCell);
+
+                // Nomi
+                const nameCell = document.createElement('td');
+                nameCell.textContent = product.name;
+                row.appendChild(nameCell);
+
+                // Kategoriya
+                const catCell = document.createElement('td');
+                catCell.textContent = product.category === 'clothing' ? 'Kiyimlar' : product.category === 'shoes' ? 'Poyabzal' : 'Aksessuarlar';
+                row.appendChild(catCell);
+
+                // Narxi
+                const priceCell = document.createElement('td');
+                priceCell.textContent = `${product.price} so'm`;
+                row.appendChild(priceCell);
+
+                // Stok
+                const stockCell = document.createElement('td');
+                stockCell.textContent = 'N/A';
+                row.appendChild(stockCell);
+
+                // Reyting
+                const ratingCell = document.createElement('td');
+                ratingCell.textContent = product.rating ? `${product.rating} ⭐ (${product.reviews || 0})` : '0 ⭐';
+                row.appendChild(ratingCell);
+
+                // Amallar
+                const actionsCell = document.createElement('td');
+                actionsCell.innerHTML = `
+                    <button class="btn btn-small" onclick="viewProduct(${product.id})" title="Ko'rish">👁</button>
+                    <button class="btn btn-small" onclick="editProduct(${product.id})" title="Tahrirlash">✏️</button>
+                    <button class="btn btn-small btn-danger" onclick="deleteProduct(${product.id})" title="O'chirish">🗑️</button>
+                `;
+                row.appendChild(actionsCell);
+
+                tbody.appendChild(row);
+            });
+        }
+
+        function viewProduct(id) {
+            window.open(`../product-detail.html?id=${id}`, '_blank');
+        }
+
+        function editProduct(id) {
+            const product = productsDB.getProductById(id);
+            if (!product) return;
+            
+            currentProductId = id;
+            document.getElementById('modalTitle').textContent = 'Mahsulotni tahrirlash';
+            document.getElementById('pImage').value = product.image || '';
+            document.getElementById('pName').value = product.name;
+            document.getElementById('pCategory').value = product.category;
+            document.getElementById('pBrand').value = product.brand;
+            document.getElementById('pPrice').value = product.price;
+            document.getElementById('pOldPrice').value = product.oldPrice || '';
+            document.getElementById('pDesc').value = product.description || '';
+            document.getElementById('pMaterial').value = product.material || '';
+            document.getElementById('pSku').value = product.sku || '';
+            document.getElementById('pFit').value = product.fit || 'Regular Fit';
+            
+            // Rasm preview
+            const preview = document.getElementById('imagePreview');
+            if (product.image) {
+                preview.innerHTML = `<img src="${product.image}" style="width:100px;height:100px;object-fit:cover;border-radius:8px;" onerror="this.parentElement.innerHTML='Rasm yuklanmadi'">`;
+            } else {
+                preview.innerHTML = '';
+            }
+            
+            openProductModal();
+        }
+
+        function deleteProduct(id) {
+            if (confirm('Mahsulotni o\'chirishni tasdiqlaysizmi?')) {
+                productsDB.deleteProduct(id);
+                loadProductsFromDB();
+            }
+        }
+
+        function openProductModal() {
+            if (!currentProductId) {
+                document.getElementById('modalTitle').textContent = 'Yangi mahsulot';
+                document.getElementById('productForm').reset();
+                document.getElementById('imagePreview').innerHTML = '';
+            }
+            document.getElementById('productModal').style.display = 'block';
+            document.getElementById('overlay').style.display = 'block';
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').style.display = 'none';
+            document.getElementById('overlay').style.display = 'none';
+            currentProductId = null;
+            document.getElementById('productForm').reset();
+            document.getElementById('imagePreview').innerHTML = '';
+        }
+
+        function saveProduct(event) {
+            event.preventDefault();
+            
+            const product = {
+                id: currentProductId || null,
+                name: document.getElementById('pName').value,
+                category: document.getElementById('pCategory').value,
+                brand: document.getElementById('pBrand').value,
+                price: parseFloat(document.getElementById('pPrice').value),
+                oldPrice: document.getElementById('pOldPrice').value ? parseFloat(document.getElementById('pOldPrice').value) : null,
+                description: document.getElementById('pDesc').value,
+                material: document.getElementById('pMaterial').value,
+                sku: document.getElementById('pSku').value,
+                fit: document.getElementById('pFit').value,
+                image: document.getElementById('pImage').value
+            };
+
+            productsDB.saveProduct(product);
+            closeProductModal();
+            loadProductsFromDB();
+            alert('Mahsulot muvaffaqiyatli saqlandi!');
+        }
+
+        function filterAdminProducts() {
+            const search = document.getElementById('productSearch').value.toLowerCase();
+            const category = document.getElementById('categoryFilter').value;
+            let products = productsDB.getProducts();
+
+            if (category !== 'all') {
+                products = products.filter(p => p.category === category);
+            }
+            if (search) {
+                products = products.filter(p => 
+                    p.name.toLowerCase().includes(search) || 
+                    p.brand.toLowerCase().includes(search)
+                );
+            }
+
+            renderAdminProducts(products);
+        }
+    </script>
+</body>
+</html>

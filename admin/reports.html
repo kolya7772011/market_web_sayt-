@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hisobotlar - Admin Panel</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <style>
+        .report-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 30px; }
+        .report-card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+        .report-card h3 { font-size: 16px; color: #666; margin-bottom: 15px; }
+        .big-number { font-size: 36px; font-weight: bold; color: #1a1a2e; margin-bottom: 10px; }
+        .change { font-size: 14px; }
+        .change.up { color: #27ae60; }
+        .change.down { color: #e74c3c; }
+        .chart-placeholder { background: #f8f9fa; padding: 40px; text-align: center; border-radius: 10px; color: #999; font-size: 14px; margin-top: 20px; }
+        .period-select { padding: 10px 15px; border: 1px solid #ddd; border-radius: 5px; font-size: 14px; background: white; }
+    </style>
+</head>
+<body class="admin-body">
+    <div class="admin-sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>MEN STYLE</h2>
+            <p>Admin Panel</p>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <span class="nav-icon">&#9632;</span> Dashboard
+            </a>
+            <a href="products.html" class="nav-item">
+                <span class="nav-icon">&#128090;</span> Mahsulotlar
+            </a>
+            <a href="orders.html" class="nav-item">
+                <span class="nav-icon">&#128722;</span> Buyurtmalar
+            </a>
+            <a href="customers.html" class="nav-item">
+                <span class="nav-icon">&#128100;</span> Mijozlar
+            </a>
+            <a href="reports.html" class="nav-item active">
+                <span class="nav-icon">&#128200;</span> Hisobotlar
+            </a>
+            <a href="settings.html" class="nav-item">
+                <span class="nav-icon">&#9881;</span> Sozlamalar
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <button onclick="logout()" class="btn-logout">Chiqish</button>
+        </div>
+    </div>
+
+    <div class="admin-main">
+        <header class="admin-header">
+            <button class="sidebar-toggle" onclick="toggleSidebar()">&#9776;</button>
+            <a href="dashboard.html" class="back-btn" style="color:#e74c3c;text-decoration:none;margin-right:10px;font-size:20px;" title="Dashboardga qaytish">&#8592;</a>
+            <h1>Hisobotlar</h1>
+            <select class="period-select" onchange="updatePeriod(this.value)">
+                <option value="month">Bu oy</option>
+                <option value="week">Bu hafta</option>
+                <option value="year">Bu yil</option>
+                <option value="all">Barcha vaqt</option>
+            </select>
+        </header>
+
+        <div class="admin-content">
+            <div class="report-cards">
+                <div class="report-card">
+                    <h3>Jami daromad</h3>
+                    <div class="big-number">18.5M</div>
+                    <div class="change up">&#9650; 12% o'tgan oydan</div>
+                </div>
+                <div class="report-card">
+                    <h3>Buyurtmalar soni</h3>
+                    <div class="big-number">156</div>
+                    <div class="change up">&#9650; 8% o'tgan oydan</div>
+                </div>
+                <div class="report-card">
+                    <h3>O'rtacha buyurtma</h3>
+                    <div class="big-number">118,590</div>
+                    <div class="change down">&#9660; 3% o'tgan oydan</div>
+                </div>
+                <div class="report-card">
+                    <h3>Faol mijozlar</h3>
+                    <div class="big-number">89</div>
+                    <div class="change up">&#9650; 15% o'tgan oydan</div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Oylar bo'yicha daromad</h3>
+                </div>
+                <div class="panel-body">
+                    <div class="chart-placeholder" style="height:300px;">
+                        &#128200; Grafik bu yerda ko'rsatiladi (Chart.js yoki o'xshash kutubxona bilan)
+                        <br><br>
+                        <div style="display:flex;align-items:flex-end;gap:10px;justify-content:center;height:200px;margin-top:20px;">
+                            <div style="width:40px;height:40%;background:#e74c3c;border-radius:5px 5px 0 0;" title="Yanvar"></div>
+                            <div style="width:40px;height:55%;background:#e74c3c;border-radius:5px 5px 0 0;" title="Fevral"></div>
+                            <div style="width:40px;height:45%;background:#e74c3c;border-radius:5px 5px 0 0;" title="Mart"></div>
+                            <div style="width:40px;height:70%;background:#e74c3c;border-radius:5px 5px 0 0;" title="Aprel"></div>
+                            <div style="width:40px;height:85%;background:#e74c3c;border-radius:5px 5px 0 0;" title="May"></div>
+                        </div>
+                        <div style="display:flex;gap:10px;justify-content:center;margin-top:10px;font-size:12px;color:#666;">
+                            <span>Yan</span><span>Fev</span><span>Mar</span><span>Apr</span><span>May</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px;">
+                <div class="panel">
+                    <div class="panel-header"><h3>Eng ko'p sotilgan</h3></div>
+                    <div class="panel-body">
+                        <table class="admin-table">
+                            <thead><tr><th>Mahsulot</th><th>Sotilgan</th><th>Daromad</th></tr></thead>
+                            <tbody>
+                                <tr><td>Jinsi shim</td><td>156</td><td>49.9M</td></tr>
+                                <tr><td>Sport krossovka</td><td>203</td><td>77.1M</td></tr>
+                                <tr><td>Klassik ko'ylak</td><td>89</td><td>16.0M</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="panel">
+                    <div class="panel-header"><h3>Kategoriyalar</h3></div>
+                    <div class="panel-body">
+                        <table class="admin-table">
+                            <thead><tr><th>Kategoriya</th><th>Ulush</th></tr></thead>
+                            <tbody>
+                                <tr><td>Kiyimlar</td><td>55%</td></tr>
+                                <tr><td>Poyabzal</td><td>25%</td></tr>
+                                <tr><td>Aksessuarlar</td><td>20%</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        if (localStorage.getItem('adminAuth') !== 'true') {
+            window.location.href = 'login.html';
+        }
+        function logout() {
+            localStorage.removeItem('adminAuth');
+            localStorage.removeItem('adminLoginTime');
+            window.location.href = 'login.html';
+        }
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+        }
+        function updatePeriod(period) {
+            alert('Davr o\'zgartirildi: ' + period + '\n(Haqiqiy loyihada ma\'lumotlar yangilanadi)');
+        }
+    </script>
+</body>
+</html>

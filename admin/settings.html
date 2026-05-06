@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sozlamalar - Admin Panel</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+    <div class="admin-sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>MEN STYLE</h2>
+            <p>Admin Panel</p>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <span class="nav-icon">&#9632;</span> Dashboard
+            </a>
+            <a href="products.html" class="nav-item">
+                <span class="nav-icon">&#128090;</span> Mahsulotlar
+            </a>
+            <a href="orders.html" class="nav-item">
+                <span class="nav-icon">&#128722;</span> Buyurtmalar
+            </a>
+            <a href="customers.html" class="nav-item">
+                <span class="nav-icon">&#128100;</span> Mijozlar
+            </a>
+            <a href="reports.html" class="nav-item">
+                <span class="nav-icon">&#128200;</span> Hisobotlar
+            </a>
+            <a href="settings.html" class="nav-item active">
+                <span class="nav-icon">&#9881;</span> Sozlamalar
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <button onclick="logout()" class="btn-logout">Chiqish</button>
+        </div>
+    </div>
+
+    <div class="admin-main">
+        <header class="admin-header">
+            <button class="sidebar-toggle" onclick="toggleSidebar()">&#9776;</button>
+            <a href="dashboard.html" class="back-btn" style="color:#e74c3c;text-decoration:none;margin-right:10px;font-size:20px;" title="Dashboardga qaytish">&#8592;</a>
+            <h1>Sozlamalar</h1>
+        </header>
+
+        <div class="admin-content">
+            <div class="panel" style="margin-bottom:20px;">
+                <div class="panel-header"><h3>Do'kon ma'lumotlari</h3></div>
+                <div class="panel-body">
+                    <form onsubmit="saveSettings(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Do'kon nomi</label>
+                                <input type="text" id="sName" value="MEN STYLE">
+                            </div>
+                            <div class="form-group">
+                                <label>Telefon</label>
+                                <input type="tel" id="sPhone" value="+998 90 123 45 67">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Manzil</label>
+                                <input type="text" id="sAddress" value="Toshkent sh., Chilonzor t.">
+                            </div>
+                            <div class="form-group">
+                                <label>Instagram</label>
+                                <input type="text" id="sInsta" value="@menstyle_uz">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Ish vaqti</label>
+                            <input type="text" id="sWorkHours" value="Dushanba-Yakshanba, 09:00-21:00">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Saqlash</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="panel" style="margin-bottom:20px;">
+                <div class="panel-header"><h3>Yetkazib berish sozlamalari</h3></div>
+                <div class="panel-body">
+                    <form onsubmit="saveDeliverySettings(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Shahar ichida (kun)</label>
+                                <input type="text" id="dCity" value="1-2 kun">
+                            </div>
+                            <div class="form-group">
+                                <label>Viloyatlarga (kun)</label>
+                                <input type="text" id="dRegion" value="2-5 kun">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Minimal buyurtma (so'm)</label>
+                                <input type="number" id="dMin" value="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Yetkazib berish narxi (so'm)</label>
+                                <input type="number" id="dPrice" value="15000">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Bepul yetkazib berish (shundan yuqori)</label>
+                            <input type="number" id="dFree" value="500000">
+                        </div>
+                        <button type="submit" class="btn btn-primary">Saqlash</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header"><h3>Parolni o'zgartirish</h3></div>
+                <div class="panel-body">
+                    <form onsubmit="changePassword(event)">
+                        <div class="form-group">
+                            <label>Joriy parol</label>
+                            <input type="password" id="oldPass" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Yangi parol</label>
+                                <input type="password" id="newPass" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Yangi parolni tasdiqlang</label>
+                                <input type="password" id="confirmPass" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary">O'zgartirish</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        if (localStorage.getItem('adminAuth') !== 'true') {
+            window.location.href = 'login.html';
+        }
+        function logout() {
+            localStorage.removeItem('adminAuth');
+            localStorage.removeItem('adminLoginTime');
+            window.location.href = 'login.html';
+        }
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+        }
+
+        // Sozlamalarni yuklash
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                var s = JSON.parse(localStorage.getItem('siteSettings'));
+                if (s) {
+                    if (s.name) document.getElementById('sName').value = s.name;
+                    if (s.phone) document.getElementById('sPhone').value = s.phone;
+                    if (s.address) document.getElementById('sAddress').value = s.address;
+                    if (s.insta) document.getElementById('sInsta').value = s.insta;
+                    if (s.workHours) document.getElementById('sWorkHours').value = s.workHours;
+                    if (s.dCity) document.getElementById('dCity').value = s.dCity;
+                    if (s.dRegion) document.getElementById('dRegion').value = s.dRegion;
+                    if (s.dMin) document.getElementById('dMin').value = s.dMin;
+                    if (s.dPrice) document.getElementById('dPrice').value = s.dPrice;
+                    if (s.dFree) document.getElementById('dFree').value = s.dFree;
+                }
+            } catch(e) {}
+        });
+
+        function saveSettings(e) {
+            e.preventDefault();
+            var s = {
+                name: document.getElementById('sName').value,
+                phone: document.getElementById('sPhone').value,
+                address: document.getElementById('sAddress').value,
+                insta: document.getElementById('sInsta').value,
+                workHours: document.getElementById('sWorkHours').value
+            };
+            localStorage.setItem('siteSettings', JSON.stringify(s));
+            alert('Do\'kon ma\'lumotlari saqlandi!');
+        }
+
+        function saveDeliverySettings(e) {
+            e.preventDefault();
+            var s = JSON.parse(localStorage.getItem('siteSettings') || '{}');
+            s.dCity = document.getElementById('dCity').value;
+            s.dRegion = document.getElementById('dRegion').value;
+            s.dMin = document.getElementById('dMin').value;
+            s.dPrice = document.getElementById('dPrice').value;
+            s.dFree = document.getElementById('dFree').value;
+            localStorage.setItem('siteSettings', JSON.stringify(s));
+            alert('Yetkazib berish sozlamalari saqlandi!');
+        }
+
+        function changePassword(e) {
+            e.preventDefault();
+            var oldPass = document.getElementById('oldPass').value;
+            var newPass = document.getElementById('newPass').value;
+            var confirmPass = document.getElementById('confirmPass').value;
+
+            var savedPass = localStorage.getItem('adminPassword') || 'admin123';
+            if (oldPass !== savedPass) {
+                alert('Joriy parol noto\'g\'ri!');
+                return;
+            }
+            if (newPass !== confirmPass) {
+                alert('Yangi parollar mos kelmadi!');
+                return;
+            }
+            localStorage.setItem('adminPassword', newPass);
+            alert('Parol o\'zgartirildi!');
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>

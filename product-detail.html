@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MARKET ET - Mahsulot</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/products.css">
+    <script src="js/products-db.js"></script>
+    <style>
+        .admin-link { 
+            border: 1px solid #e74c3c; 
+            color: #e74c3c; 
+            margin-left: 8px; 
+            padding: 8px 16px; 
+            border-radius: 6px; 
+            transition: all 0.3s ease; 
+        }
+        .admin-link:hover { 
+            background: #e74c3c; 
+            color: white; 
+        }
+        .back-btn {
+            color: #e74c3c;
+            text-decoration: none;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        .back-btn:hover {
+            color: #c0392b;
+            transform: translateX(-5px);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>MARKET ET</h1>
+                    <span>Premium Erkaklar Fashion</span>
+                </div>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">Bosh sahifa</a>
+                    <a href="products.html" class="nav-link">Mahsulotlar</a>
+                    <a href="index.html#size-chart" class="nav-link">O'lchamlar</a>
+                    <a href="index.html#delivery" class="nav-link">Yetkazib berish</a>
+                    <a href="index.html#contacts" class="nav-link">Aloqa</a>
+                    <a href="admin/login.html" class="nav-link admin-link">Admin</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="cart-btn" onclick="toggleCart()">
+                        <span class="cart-icon">&#128722;</span>
+                        <span class="cart-count" id="cartCount">0</span>
+                    </button>
+                    <button class="menu-toggle" onclick="toggleMenu()">&#9776;</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html" onclick="toggleMenu()">Bosh sahifa</a>
+        <a href="products.html" onclick="toggleMenu()">Mahsulotlar</a>
+        <a href="index.html#size-chart" onclick="toggleMenu()">O'lchamlar</a>
+        <a href="index.html#delivery" onclick="toggleMenu()">Yetkazib berish</a>
+        <a href="index.html#contacts" onclick="toggleMenu()">Aloqa</a>
+        <a href="admin/login.html" onclick="toggleMenu()" style="color:#e74c3c;font-weight:bold;">Admin panel</a>
+    </div>
+
+    <div class="container" style="padding-top:100px;padding-bottom:50px;">
+        <a href="products.html" class="back-btn">← Mahsulotlar</a>
+        <div class="product-detail" id="productDetail">
+            <!-- JavaScript to'ldiradi -->
+        </div>
+
+        <!-- Tabs -->
+        <div class="detail-tabs">
+            <div class="tab-headers">
+                <div class="tab-header active" onclick="switchTab('desc')">Tavsif</div>
+                <div class="tab-header" onclick="switchTab('sizechart')">O'lcham jadvali</div>
+                <div class="tab-header" onclick="switchTab('reviews')">Sharhlar (<span id="reviewCount"></span>)</div>
+            </div>
+
+            <div class="tab-content active" id="descTab">
+                <h3>Mahsulot tavsifi</h3>
+                <p id="prodDesc"></p>
+                <div style="margin-top:20px;">
+                    <p><strong>Material:</strong> <span id="prodMaterial"></span></p>
+                    <p><strong>Brend:</strong> <span id="prodBrand"></span></p>
+                    <p><strong>SKU:</strong> <span id="prodSku"></span></p>
+                    <p><strong>Kesilishi:</strong> <span id="prodFit"></span></p>
+                </div>
+                <div style="margin-top:20px;padding:15px;background:#f8f9fa;border-radius:5px;">
+                    <h4>Uslub tavsiyasi:</h4>
+                    <p id="styleTips"></p>
+                </div>
+            </div>
+
+            <div class="tab-content" id="sizechartTab">
+                <h3>O'lcham jadvali</h3>
+                <table class="size-table">
+                    <thead><tr><th>Belgi</th><th>Ko'krak (sm)</th><th>Bel (sm)</th><th>Bo'y (sm)</th></tr></thead>
+                    <tbody>
+                        <tr><td>XS</td><td>82-86</td><td>70-74</td><td>160-165</td></tr>
+                        <tr><td>S</td><td>86-90</td><td>74-78</td><td>165-170</td></tr>
+                        <tr><td>M</td><td>90-98</td><td>78-86</td><td>170-175</td></tr>
+                        <tr><td>L</td><td>98-106</td><td>86-94</td><td>175-180</td></tr>
+                        <tr><td>XL</td><td>106-114</td><td>94-102</td><td>180-185</td></tr>
+                        <tr><td>XXL</td><td>114-122</td><td>102-110</td><td>185-190</td></tr>
+                    </tbody>
+                </table>
+                <p style="margin-top:15px;color:#666;font-size:14px;">&#128161; Agar chegara bo'lsangiz, kattaroq o'lchamni tanlang.</p>
+            </div>
+
+            <div class="tab-content" id="reviewsTab">
+                <div class="reviews-summary">
+                    <div class="reviews-average">
+                        <div class="big-rating" id="avgRating"></div>
+                        <div class="stars-big" id="avgStars"></div>
+                        <p id="totalReviews"></p>
+                    </div>
+                    <div class="reviews-bars">
+                        <div class="bar-row"><span>5 ★</span><div class="bar-bg"><div class="bar-fill" style="width:89%"></div></div><span>89%</span></div>
+                        <div class="bar-row"><span>4 ★</span><div class="bar-bg"><div class="bar-fill" style="width:8%"></div></div><span>8%</span></div>
+                        <div class="bar-row"><span>3 ★</span><div class="bar-bg"><div class="bar-fill" style="width:2%"></div></div><span>2%</span></div>
+                        <div class="bar-row"><span>2 ★</span><div class="bar-bg"><div class="bar-fill" style="width:1%"></div></div><span>1%</span></div>
+                        <div class="bar-row"><span>1 ★</span><div class="bar-bg"><div class="bar-fill" style="width:0%"></div></div><span>0%</span></div>
+                    </div>
+                </div>
+                <div id="reviewsList"></div>
+            </div>
+        </div>
+
+        <!-- O'xshash mahsulotlar -->
+        <h2 class="section-title" style="margin-top:50px;">Sizga ham yoqishi mumkin</h2>
+        <div class="product-grid" id="relatedProducts"></div>
+    </div>
+
+    <!-- Chat FAB -->
+    <button class="chat-fab" onclick="toggleChat()">&#128172;</button>
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <h4>MEN STYLE Yordamchi</h4>
+            <button class="close-chat" onclick="toggleChat()">&times;</button>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Savolingizni yozing..." onkeypress="if(event.key==='Enter')sendChatMessage()">
+            <button onclick="sendChatMessage()">Yuborish</button>
+        </div>
+    </div>
+
+    <!-- Savat -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Savat</h3>
+            <button onclick="toggleCart()" class="close-cart">&times;</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <strong>Jami: <span id="cartTotal">0</span> so'm</strong>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="showCheckout()">Buyurtma berish</button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Buyurtma berish</h3>
+                <button onclick="closeCheckout()" class="close-modal">&times;</button>
+            </div>
+            <form id="checkoutForm" onsubmit="submitOrder(event)">
+                <div class="form-group">
+                    <label>To'liq ism</label>
+                    <input type="text" required placeholder="Ism familiya">
+                </div>
+                <div class="form-group">
+                    <label>Telefon raqam</label>
+                    <input type="tel" required placeholder="+998 __ ___ __ __">
+                </div>
+                <div class="form-group">
+                    <label>Manzil</label>
+                    <textarea required placeholder="Yetkazib berish manzili" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>To'lov usuli</label>
+                    <select required>
+                        <option value="">Tanlang</option>
+                        <option value="cash">Naqd pul</option>
+                        <option value="card">Karta</option>
+                        <option value="click">Click</option>
+                        <option value="payme">Payme</option>
+                        <option value="uzum">Uzum</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary btn-full">Tasdiqlash</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="successModal">
+        <div class="modal-content success-content">
+            <div class="success-icon">&#10003;</div>
+            <h3>Buyurtmangiz qabul qilindi!</h3>
+            <p>Tez orada siz bilan bog'lanamiz.</p>
+            <button class="btn btn-primary" onclick="closeSuccess()">Yopish</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="closeAll()"></div>
+    <div class="notification" id="notification"></div>
+
+        <footer class="footer">
+            <div class="container">
+                <p>&copy; 2026 MARKET ET. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </footer>
+
+    <script src="js/products-db.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        var currentProduct = null;
+        var selectedColor = null;
+        var selectedSize = null;
+
+        // Mahsulot kartasini chizish funksiyasi
+        function renderProductCard(product) {
+            var discount = product.oldPrice > product.price ? 
+                '<span class="old-price">' + product.oldPrice.toLocaleString() + ' so\'m</span>' +
+                '<span class="discount">-' + Math.round((1 - product.price / product.oldPrice) * 100) + '%</span>' : '';
+            
+            var imageHtml = '';
+            if (product.image) {
+                imageHtml = '<img src="' + product.image + '" alt="' + product.name + '" style="width:100%;height:250px;object-fit:cover;" onerror="this.parentElement.innerHTML=\'<div style=\\\"width:100%;height:250px;background:#e74c3c;display:flex;align-items:center;justify-content:center;color:white;font-size:48px;\\\">' + product.name.charAt(0) + '</div>\'">';
+            } else {
+                imageHtml = '<div style="width:100%;height:250px;background:linear-gradient(135deg,#3498db,#2980b9);display:flex;align-items:center;justify-content:center;color:white;font-size:72px;">' + product.name.charAt(0) + '</div>';
+            }
+            
+            var stars = '';
+            for (var j = 1; j <= 5; j++) {
+                stars += j <= Math.round(product.rating || 0) ? '★' : '☆';
+            }
+            
+            return '<div class="product-card" onclick="window.location.href=\'product-detail.html?id=' + product.id + '\'">' +
+                '<div class="product-image">' + imageHtml + '</div>' +
+                '<div class="product-info">' +
+                    '<div class="product-category">' + (product.category === 'clothing' ? 'Kiyimlar' : product.category === 'shoes' ? 'Poyabzal' : 'Aksessuarlar') + '</div>' +
+                    '<h3 class="product-name">' + product.name + '</h3>' +
+                    '<div class="product-brand">' + product.brand + '</div>' +
+                    '<div class="product-price">' +
+                        '<span class="price">' + product.price.toLocaleString() + ' so\'m</span>' +
+                        discount +
+                    '</div>' +
+                    '<div class="product-rating"><span class="stars">' + stars + '</span> <span class="review-count">(' + (product.reviews || 0) + ')</span></div>' +
+                '</div>' +
+            '</div>';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateCartUI();
+            // SQL DB tayyor bo'lganda mahsulotni yuklash
+            if (typeof productsDB !== 'undefined') {
+                productsDB.onDBReady(() => {
+                    loadProduct();
+                });
+            } else {
+                console.error('productsDB not loaded');
+            }
+        });
+
+        function loadProduct() {
+            var params = new URLSearchParams(window.location.search);
+            var id = parseInt(params.get('id'));
+            if (!id) { document.getElementById('productDetail').innerHTML = '<p>Mahsulot topilmadi!</p>'; return; }
+
+            // SQL bazadan mahsulotni olish
+            var product = productsDB.getProductById(id);
+            if (!product) { document.getElementById('productDetail').innerHTML = '<p>Mahsulot topilmadi!</p>'; return; }
+
+            currentProduct = product;
+            selectedColor = product.colors && product.colors.length > 0 ? product.colors[0] : null;
+            selectedSize = product.sizes && product.sizes.length > 0 ? product.sizes[0] : null;
+
+            document.title = product.name + ' - MARKET ET';
+
+            // Stars
+            var stars = '';
+            for (var i = 1; i <= 5; i++) {
+                stars += i <= Math.round(product.rating) ? '★' : '☆';
+            }
+
+            var discount = product.oldPrice > product.price ? '<span class="old-price">' + product.oldPrice.toLocaleString() + ' so\'m</span><span class="discount">-' + Math.round((1 - product.price / product.oldPrice) * 100) + '%</span>' : '';
+
+            // Asosiy rasm (URL agar mavjud bo'lsa)
+            var mainImageHtml = '';
+            if (product.image) {
+                mainImageHtml = '<img src="' + product.image + '" alt="' + product.name + '" style="width:100%;height:500px;object-fit:cover;border-radius:12px;" onerror="this.parentElement.innerHTML=\'<div style=\\\"width:100%;height:500px;background:#e74c3c;display:flex;align-items:center;justify-content:center;color:white;font-size:48px;border-radius:12px;\\\">' + product.name.charAt(0) + '</div>\'">';
+            } else {
+                mainImageHtml = '<div style="width:100%;height:500px;background:linear-gradient(135deg,#e74c3c,#c0392b);display:flex;align-items:center;justify-content:center;color:white;font-size:72px;border-radius:12px;">' + product.name.charAt(0) + '</div>';
+            }
+
+            // Color options (ranglar massivdan olinadi)
+            var colorHtml = '';
+            if (product.colors && product.colors.length > 0) {
+                var colorMap = {
+                    'Oq': '#ffffff', 'Qora': '#000000', 'Ko\'k': '#0066cc', 'Qizil': '#e74c3c',
+                    'Yashil': '#27ae60', 'Sariq': '#f1c40f', 'Jigarrang': '#8B4513',
+                    'Kulrang': '#95a5a6', 'Kumush': '#c0c0c0', 'Oltin': '#ffd700'
+                };
+                for (var i = 0; i < product.colors.length; i++) {
+                    var colorName = product.colors[i];
+                    var colorHex = colorMap[colorName] || '#3498db';
+                    var isSelected = colorName === selectedColor ? ' selected' : '';
+                    colorHtml += '<div class="color-option' + isSelected + '" style="background:' + colorHex + ';" onclick="selectColor(\'' + colorName + '\', this)" title="' + colorName + '"></div>';
+                }
+            }
+
+            // Size options
+            var sizeHtml = '';
+            if (product.sizes && product.sizes.length > 0) {
+                for (var i = 0; i < product.sizes.length; i++) {
+                    var s = product.sizes[i];
+                    var isSelected = s === selectedSize ? ' selected' : '';
+                    sizeHtml += '<div class="size-option' + isSelected + '" onclick="selectSize(\'' + s + '\', this)">' + s + '</div>';
+                }
+            }
+
+            var detailHtml =
+                '<div class="product-gallery">' +
+                    '<div class="main-image" id="mainImage">' + mainImageHtml + '</div>' +
+                '</div>' +
+                '<div class="product-info-detail">' +
+                    '<div class="product-category">Kategoriya > ' + (product.category === 'clothing' ? 'Kiyimlar' : product.category === 'shoes' ? 'Poyabzal' : 'Aksessuarlar') + '</div>' +
+                    '<h1 class="product-title">' + product.name + '</h1>' +
+                    '<div class="product-brand">Brend: ' + product.brand + ' | SKU: ' + (product.sku || 'N/A') + '</div>' +
+                    '<div class="rating">' +
+                        '<span class="stars">' + stars + '</span>' +
+                        '<span class="review-count">' + product.rating + ' (' + product.reviews + ' sharh)</span>' +
+                    '</div>' +
+                    '<div class="product-price-detail">' +
+                        '<span class="current-price">' + product.price.toLocaleString() + ' so\'m</span>' +
+                        discount +
+                    '</div>' +
+                    (colorHtml ? '<div class="color-selection"><label>Rang:</label><div class="color-options" id="colorOptions">' + colorHtml + '</div></div>' : '') +
+                    (sizeHtml ? '<div class="size-selection"><label>O\'lcham:</label><div class="size-options" id="sizeOptions">' + sizeHtml + '</div><a href="#sizechartTab" style="font-size:12px;color:#e74c3c;cursor:pointer;" onclick="switchTab(\'sizechart\')">O\'lcham jadvali →</a></div>' : '') +
+                    '<div class="quantity-selection">' +
+                        '<label>Miqdor:</label>' +
+                        '<div class="quantity-selector">' +
+                            '<button class="qty-btn" onclick="changeQty(-1)">-</button>' +
+                            '<span class="qty-value" id="qtyValue">1</span>' +
+                            '<button class="qty-btn" onclick="changeQty(1)">+</button>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div class="action-buttons">' +
+                        '<button class="btn-cart" onclick="addCurrentToCart()">&#128722; Savatga qo\'shish</button>' +
+                        '<button class="btn-buy" onclick="buyNow()">&#9889; Hozir xarid qilish</button>' +
+                    '</div>' +
+                    '<div class="product-features">' +
+                        '<div class="feature"><span class="feature-icon">&#9989;</span> Yetkazib berish: 1-2 kun</div>' +
+                        '<div class="feature"><span class="feature-icon">&#9989;</span> Qaytarish: 14 kun</div>' +
+                        '<div class="feature"><span class="feature-icon">&#9989;</span> Kafolat: Asl mahsulot</div>' +
+                    '</div>' +
+                '</div>';
+
+            document.getElementById('productDetail').innerHTML = detailHtml;
+            document.getElementById('prodDesc').textContent = product.description || 'Tavsif mavjud emas';
+            document.getElementById('prodMaterial').textContent = product.material || 'N/A';
+            document.getElementById('prodBrand').textContent = product.brand;
+            document.getElementById('prodSku').textContent = product.sku || 'N/A';
+            document.getElementById('prodFit').textContent = product.fit || 'Regular Fit';
+            document.getElementById('reviewCount').textContent = product.reviews || 0;
+            document.getElementById('avgRating').textContent = product.rating || 0;
+            document.getElementById('avgStars').textContent = stars;
+            document.getElementById('totalReviews').textContent = (product.reviews || 0) + ' sharh';
+            document.getElementById('styleTips').textContent = 'Bu mahsulotni kiyimning har qanday turiga moslash mumkin!';
+            loadRelatedProducts(product.category, product.id);
+            loadReviews(product.id);
+        }
+
+        function getStockForSize(size) {
+            if (!currentProduct) return 0;
+            for (var i = 0; i < currentProduct.colors.length; i++) {
+                if (currentProduct.colors[i].name === selectedColor) {
+                    return currentProduct.colors[i].stock[size] || 0;
+                }
+            }
+            return 0;
+        }
+
+        function selectColor(colorName, el) {
+            selectedColor = colorName;
+            var options = document.querySelectorAll('#colorOptions .color-option');
+            for (var i = 0; i < options.length; i++) options[i].classList.remove('selected');
+            if (el) el.classList.add('selected');
+            updateStockInfo();
+        }
+
+        function selectSize(size, el) {
+            selectedSize = size;
+            var options = document.querySelectorAll('#sizeOptions .size-option');
+            for (var i = 0; i < options.length; i++) options[i].classList.remove('selected');
+            if (el) el.classList.add('selected');
+            updateStockInfo();
+        }
+
+        function getStockForSize(size) {
+            // SQL bazada stok ma'lumoti yo'q, shuning uchun 10 qaytaramiz
+            return 10;
+        }
+
+        function updateStockInfo() {
+            // Stok ma'lumoti ko'rsatish
+            var info = document.getElementById('stockInfo');
+            if (info) {
+                info.innerHTML = '🟢 Mavjud (10+)';
+                info.style.color = '#27ae60';
+            }
+        }
+
+        function selectSize(size, el) {
+            selectedSize = size;
+            var options = document.querySelectorAll('#sizeOptions .size-option');
+            for (var i = 0; i < options.length; i++) options[i].classList.remove('selected');
+            if (el) el.classList.add('selected');
+        }
+
+        function getStockForSize(size) {
+            return 10; // SQL bazada stok ma'lumoti yo'q, shuning uchun 10 qaytaramiz
+        }
+
+        function updateStockInfo() {
+            // Stok ma'lumoti SQL da yo'q, shuning uchun oddiy ko'rsatamiz
+            var info = document.getElementById('stockInfo');
+            if (info) {
+                info.innerHTML = '🟢 Mavjud';
+                info.style.color = '#27ae60';
+            }
+        }
+
+        function updateStockInfo() {
+            var stock = getStockForSize(selectedSize);
+            var info = document.getElementById('stockInfo');
+            if (stock === 0) {
+                info.innerHTML = '❌ Hozirda mavjud emas';
+                info.style.color = '#e74c3c';
+            } else if (stock <= 3) {
+                info.innerHTML = '🔴 Faqat ' + stock + ' dona qoldi! Tez buyurtma bering!';
+                info.style.color = '#e74c3c';
+            } else if (stock <= 10) {
+                info.innerHTML = '🟡 ' + stock + ' dona qoldi';
+                info.style.color = '#f39c12';
+            } else {
+                info.innerHTML = '🟢 Mavjud';
+                info.style.color = '#27ae60';
+            }
+        }
+
+        var qty = 1;
+        function changeQty(change) {
+            qty += change;
+            if (qty < 1) qty = 1;
+            var stock = getStockForSize(selectedSize);
+            if (qty > stock && stock > 0) qty = stock;
+            document.getElementById('qtyValue').textContent = qty;
+        }
+
+        function addCurrentToCart() {
+            if (!currentProduct) return;
+            var stock = getStockForSize(selectedSize);
+            if (stock === 0) { showNotification('Bu o\'lchamda stokda mahsulot yo\'q!'); return; }
+            addToCart(currentProduct.id, selectedSize, selectedColor, qty);
+        }
+
+        function buyNow() {
+            addCurrentToCart();
+            setTimeout(showCheckout, 500);
+        }
+
+        function switchTab(tab) {
+            var headers = document.querySelectorAll('.tab-header');
+            var contents = document.querySelectorAll('.tab-content');
+            for (var i = 0; i < headers.length; i++) { headers[i].classList.remove('active'); contents[i].classList.remove('active'); }
+            if (tab === 'desc') { headers[0].classList.add('active'); document.getElementById('descTab').classList.add('active'); }
+            else if (tab === 'sizechart') { headers[1].classList.add('active'); document.getElementById('sizechartTab').classList.add('active'); }
+            else if (tab === 'reviews') { headers[2].classList.add('active'); document.getElementById('reviewsTab').classList.add('active'); }
+        }
+
+        function loadRelatedProducts(category, excludeId) {
+            var grid = document.getElementById('relatedProducts');
+            if (!grid) return;
+            // SQL bazadan o'sha kategoriyadagi mahsulotlarni olish
+            var allProducts = productsDB.getProducts();
+            var related = allProducts.filter(function(p) { return p.category === category && p.id !== excludeId; }).slice(0, 4);
+            var html = '';
+            for (var i = 0; i < related.length; i++) {
+                html += renderProductCard(related[i]);
+            }
+            grid.innerHTML = html || '<p style="text-align:center;color:#95a5a6;">O\'xshash mahsulotlar topilmadi</p>';
+        }
+
+        function loadReviews(productId) {
+            var list = document.getElementById('reviewsList');
+            if (!list) return;
+            var reviews = [
+                { author: 'Jasur M.', date: '12.03.2026', rating: 5, size: 'M', color: 'Qora', text: 'Juda sifatli material, o\'lchami to\'g\'ri keldi. Tez yetkazib berishdi. Rahmat!' },
+                { author: 'Bobur A.', date: '05.03.2026', rating: 4, size: 'L', color: 'Oq', text: 'Yaxshi mahsulot, lekin yetkazib berish biroz kechikdi.' },
+                { author: 'Sardor U.', date: '28.02.2026', rating: 5, size: 'M', color: 'Qora', text: 'Juda zo\'r! Hamma tavsiya qilaman.' }
+            ];
+            var html = '';
+            for (var i = 0; i < reviews.length; i++) {
+                var r = reviews[i];
+                var stars = '';
+                for (var j = 1; j <= 5; j++) stars += j <= r.rating ? '★' : '☆';
+                html += '<div class="review-card">' +
+                    '<div class="review-header">' +
+                        '<span class="review-author">' + r.author + '</span>' +
+                        '<span class="review-date">' + r.date + '</span>' +
+                    '</div>' +
+                    '<div class="review-stars">' + stars + ' | O\'lcham: ' + r.size + ' | Rang: ' + r.color + '</div>' +
+                    '<div class="review-text">' + r.text + '</div>' +
+                '</div>';
+            }
+            list.innerHTML = html;
+        }
+
+        function changeImage(index) {
+            if (!currentProduct || !currentProduct.colors[index]) return;
+            document.getElementById('mainImage').innerHTML = svgIcon(currentProduct.name.split(' ')[0], currentProduct.colors[index].hex);
+            var thumbs = document.querySelectorAll('.thumbnail');
+            for (var i = 0; i < thumbs.length; i++) thumbs[i].classList.remove('active');
+            if (thumbs[index]) thumbs[index].classList.add('active');
+        }
+    </script>
+</body>
+</html>

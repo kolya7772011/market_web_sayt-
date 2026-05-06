@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mijozlar - Admin Panel</title>
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+    <div class="admin-sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>MEN STYLE</h2>
+            <p>Admin Panel</p>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html" class="nav-item">
+                <span class="nav-icon">&#9632;</span> Dashboard
+            </a>
+            <a href="products.html" class="nav-item">
+                <span class="nav-icon">&#128090;</span> Mahsulotlar
+            </a>
+            <a href="orders.html" class="nav-item">
+                <span class="nav-icon">&#128722;</span> Buyurtmalar
+            </a>
+            <a href="customers.html" class="nav-item active">
+                <span class="nav-icon">&#128100;</span> Mijozlar
+            </a>
+            <a href="reports.html" class="nav-item">
+                <span class="nav-icon">&#128200;</span> Hisobotlar
+            </a>
+            <a href="settings.html" class="nav-item">
+                <span class="nav-icon">&#9881;</span> Sozlamalar
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <button onclick="logout()" class="btn-logout">Chiqish</button>
+        </div>
+    </div>
+
+    <div class="admin-main">
+        <header class="admin-header">
+            <button class="sidebar-toggle" onclick="toggleSidebar()">&#9776;</button>
+            <a href="dashboard.html" class="back-btn" style="color:#e74c3c;text-decoration:none;margin-right:10px;font-size:20px;" title="Dashboardga qaytish">&#8592;</a>
+            <h1>Mijozlar</h1>
+        </header>
+
+        <div class="admin-content">
+            <div class="filters-bar">
+                <input type="text" placeholder="Qidirish (ism yoki telefon)..." class="search-input" id="customerSearch" onkeyup="filterCustomers()">
+            </div>
+
+            <table class="admin-table" id="customersTable">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Ism</th>
+                        <th>Telefon</th>
+                        <th>Buyurtmalar soni</th>
+                        <th>Jami xarid</th>
+                        <th>Ro'yxatdan o'tgan</th>
+                    </tr>
+                </thead>
+                <tbody id="customersBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        if (localStorage.getItem('adminAuth') !== 'true') {
+            window.location.href = 'login.html';
+        }
+
+        function logout() {
+            localStorage.removeItem('adminAuth');
+            localStorage.removeItem('adminLoginTime');
+            window.location.href = 'login.html';
+        }
+
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('collapsed');
+        }
+
+        var customers = [
+            { id: 1, name: 'Jasur Karimov', phone: '+998 90 123 45 67', orders: 5, total: 1250000, date: '2025-12-01' },
+            { id: 2, name: 'Bobur Aliyev', phone: '+998 91 234 56 78', orders: 3, total: 530000, date: '2025-12-15' },
+            { id: 3, name: 'Sardor Umarov', phone: '+998 93 345 67 89', orders: 8, total: 2800000, date: '2025-11-20' },
+            { id: 4, name: 'Aziz Rahimov', phone: '+998 94 456 78 90', orders: 2, total: 320000, date: '2026-01-10' },
+            { id: 5, name: 'Diyor Nazarov', phone: '+998 95 567 89 01', orders: 4, total: 980000, date: '2026-02-05' },
+            { id: 6, name: 'Shohruh Islomov', phone: '+998 97 678 90 12', orders: 6, total: 1560000, date: '2026-01-25' }
+        ];
+
+        function renderCustomers() {
+            var tbody = document.getElementById('customersBody');
+            if (!tbody) return;
+            var html = '';
+            for (var i = 0; i < customers.length; i++) {
+                var c = customers[i];
+                html += '<tr>' +
+                    '<td>' + c.id + '</td>' +
+                    '<td>' + c.name + '</td>' +
+                    '<td>' + c.phone + '</td>' +
+                    '<td>' + c.orders + ' ta</td>' +
+                    '<td>' + c.total.toLocaleString() + ' so\'m</td>' +
+                    '<td>' + c.date + '</td>' +
+                '</tr>';
+            }
+            tbody.innerHTML = html;
+        }
+
+        function filterCustomers() {
+            var search = document.getElementById('customerSearch').value.toLowerCase();
+            var tbody = document.getElementById('customersBody');
+            var html = '';
+            for (var i = 0; i < customers.length; i++) {
+                var c = customers[i];
+                if (c.name.toLowerCase().indexOf(search) === -1 && c.phone.indexOf(search) === -1) continue;
+                html += '<tr>' +
+                    '<td>' + c.id + '</td>' +
+                    '<td>' + c.name + '</td>' +
+                    '<td>' + c.phone + '</td>' +
+                    '<td>' + c.orders + ' ta</td>' +
+                    '<td>' + c.total.toLocaleString() + ' so\'m</td>' +
+                    '<td>' + c.date + '</td>' +
+                '</tr>';
+            }
+            tbody.innerHTML = html;
+        }
+
+        document.addEventListener('DOMContentLoaded', renderCustomers);
+    </script>
+</body>
+</html>
